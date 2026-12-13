@@ -95,7 +95,7 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
 .art .a,.art .b{position:absolute;display:block;height:auto;background:#EFECE6}
 .art .a{top:0;right:0;width:80%;aspect-ratio:4/5}
 .art .b{left:0;bottom:0;width:46%;aspect-ratio:1/1;border:8px solid var(--cream)}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.art{justify-self:center;max-width:420px;order:-1;margin-bottom:8px}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.art{justify-self:center;max-width:340px;order:-1;margin-bottom:8px}}
 @media(max-width:520px){.cta .btn{flex:1 1 100%}}
 </style>
 <section class="hero band">
@@ -108,16 +108,36 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
         <a class="btn gold" href="#menu">Bekijk de menukaart</a>
         <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bellestein%2099%2C%206714%20DP%20Ede" target="_blank" rel="noopener">Route plannen</a>
       </div>
-      <div class="meta rv" style="--d:.32s">
-        <a href="#contact"><span class="dot js-dot"></span><b class="js-state">Openingstijden</b> <span class="js-when">ma–zo, di gesloten</span></a>
-        <span>Gratis parkeren voor de deur</span>
-      </div>
     </div>
     <div class="art rv" style="--d:.15s">
       <span class="line" aria-hidden="true"></span>
       <img class="a object-cover bg-[#EFECE6]" src="./hero1.jpg" alt="Huisgemaakte patisserie van Prandium" width="800" height="1000" fetchpriority="high">
       <img class="b object-cover bg-[#EFECE6]" src="./hero2.jpg" alt="Lekkernijen van Prandium" width="600" height="600">
     </div>
+  </div>
+</section>
+
+<style>
+.info{border-block:1px solid var(--line);padding-inline:max(5vw,16px)}
+.info .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.info .cell{padding:clamp(22px,2.6vw,34px) clamp(16px,2vw,28px);display:grid;gap:4px;align-content:start;text-decoration:none;transition:background .3s var(--ease)}
+.info .cell:first-child{padding-left:0}
+.info .cell+.cell{border-left:1px solid var(--line)}
+.info a.cell:hover{background:var(--sand)}
+.info .lab{font:italic 500 18px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--goldt)}
+.info .val{font-weight:600;font-size:16px;color:var(--ink);display:flex;align-items:center;flex-wrap:wrap;gap:0 6px}
+.info .sub{font-size:14px;color:var(--soft)}
+.info .go{font-size:14px;color:var(--soft);margin-top:6px}
+.info a.cell:hover .go{color:var(--ink)}
+@media(max-width:900px){.info .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.info .cell:nth-child(3){padding-left:0;border-left:0}.info .cell:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:420px){.info .cell{padding-inline:12px}.info .cell:nth-child(odd){padding-left:0}}
+</style>
+<section class="info" aria-label="Praktische informatie">
+  <div class="wrap">
+    <a class="cell rv" href="#tijden"><span class="lab">Vandaag</span><span class="val"><span class="dot js-dot"></span><span class="js-state">Openingstijden</span></span><span class="sub js-when-plain">ma–zo, dinsdag gesloten</span><span class="go">Alle openingstijden →</span></a>
+    <a class="cell rv" style="--d:.06s" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bellestein%2099%2C%206714%20DP%20Ede" target="_blank" rel="noopener"><span class="lab">Adres</span><span class="val">Bellestein 99, Ede</span><span class="sub">6714 DP Ede</span><span class="go">Route plannen →</span></a>
+    <a class="cell rv" style="--d:.12s" href="tel:0318256104"><span class="lab">Bellen</span><span class="val">0318 256 104</span><span class="sub">Voor vragen en bestellingen</span><span class="go">Bel direct →</span></a>
+    <div class="cell rv" style="--d:.18s"><span class="lab">Goed om te weten</span><span class="val">Gratis parkeren</span><span class="sub">Direct voor de deur, volledig rolstoeltoegankelijk en een terras bij mooi weer</span></div>
   </div>
 </section>
 
@@ -216,6 +236,27 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
 .promo p{color:var(--soft);margin:0}
 @media(max-width:980px){.promo .box{grid-template-columns:1fr}}
 </style>
+<style>
+.insta{background:var(--ink);color:var(--cream)}
+.insta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px clamp(32px,5vw,80px);align-items:end}
+.insta .handle{display:inline-block;font:italic 500 clamp(36px,4.8vw,66px)/1 "Cormorant Garamond",Georgia,serif;color:#fff;text-decoration:none;white-space:nowrap;margin-top:4px;transition:color .3s var(--ease)}
+.insta .handle:hover{color:var(--gold)}
+.insta p{color:var(--dsoft);margin:0 0 24px}
+@media(max-width:860px){.insta .wrap{grid-template-columns:1fr;align-items:start}}
+</style>
+<section class="insta band dark" aria-labelledby="igTitle" style="padding-block:clamp(56px,7vw,96px)">
+  <div class="wrap">
+    <div>
+      <span class="kick rv">Volg ons op Instagram</span>
+      <h2 class="rv" id="igTitle" style="--d:.06s;margin:0"><a class="handle" href="https://www.instagram.com/prandium_ede/" target="_blank" rel="noopener">@prandium_ede</a></h2>
+    </div>
+    <div class="rv" style="--d:.12s">
+      <p>Blijf op de hoogte van nieuwe specials en wat er vandaag in de vitrine ligt.</p>
+      <a class="btn gold" href="https://www.instagram.com/prandium_ede/" target="_blank" rel="noopener">Volg op Instagram</a>
+    </div>
+  </div>
+</section>
+
 <section class="promo band" style="padding-block:clamp(64px,8vw,112px)">
   <div class="wrap">
     <div class="box rv">
@@ -477,6 +518,20 @@ footer .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-
   </div>
 </footer>
 
+<style>
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);background:rgba(250,248,245,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));gap:8px;transform:translateY(110%);transition:transform .45s var(--ease)}
+.mbar.show{transform:none}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;text-decoration:none;font:500 15px/1 "Plus Jakarta Sans",sans-serif;color:var(--ink);border:1px solid var(--line);background:#fff}
+.mbar a.call{background:var(--gold);border-color:var(--gold)}
+.mbar svg{width:18px;height:18px;flex:none}
+@media(max-width:900px){.mbar{display:grid}footer{padding-bottom:110px}}
+</style>
+<nav class="mbar" id="mbar" aria-label="Snelle acties">
+  <a class="call" href="tel:0318256104"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Bel direct</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bellestein%2099%2C%206714%20DP%20Ede" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route</a>
+  <a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Menu</a>
+</nav>
+
 <script>
 {
   /* ---- Instellingen ----
@@ -502,7 +557,11 @@ footer .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-
   const links = document.getElementById('links');
   const tog = document.getElementById('tog');
   const togPath = document.getElementById('togPath');
-  const onScroll = () => nav.classList.toggle('on', scrollY > 24 || links.classList.contains('open'));
+  const mbar = document.getElementById('mbar');
+  const onScroll = () => {
+    nav.classList.toggle('on', scrollY > 24 || links.classList.contains('open'));
+    mbar.classList.toggle('show', scrollY > innerHeight * .55);
+  };
   const setMenu = open => {
     links.classList.toggle('open', open);
     tog.setAttribute('aria-expanded', open);

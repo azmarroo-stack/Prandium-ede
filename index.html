@@ -28,7 +28,7 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
 .band{padding-block:clamp(72px,10vw,140px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .kick{display:block;font:italic 500 21px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--goldt);margin-bottom:12px}
 .lede{font-size:18px;color:var(--soft);max-width:46ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 28px;border-radius:0;font:500 15px/1 "Plus Jakarta Sans",Arial,sans-serif;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 28px;white-space:nowrap;max-width:100%;border-radius:0;font:500 15px/1 "Plus Jakarta Sans",Arial,sans-serif;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}.btn.gold::after{content:"→";transition:transform .3s var(--ease)}
 .btn.gold:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}.btn.gold:hover::after{transform:translateX(4px)}
 .btn:not(.gold):hover{background:var(--ink);color:var(--cream)}
@@ -355,6 +355,8 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
 .offer h2{color:#fff}.offer p{color:var(--dsoft)}
 .offer .bigcall{margin-top:18px;min-height:60px;padding:0 30px;font-size:16px}
 .offer .small{font-size:14px;color:#8a8276;margin-top:18px}
+.offer .numm{display:none;color:var(--cream)}
+@media(max-width:560px){.offer .bigcall{width:100%;min-height:56px}.offer .bigcall .num{display:none}.offer .numm{display:inline}}
 .form{display:grid;gap:26px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
 .field label{display:block;font-size:13.5px;color:var(--soft);margin-bottom:4px}
@@ -380,8 +382,8 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
       <span class="kick rv">Offerte &amp; maatwerk</span>
       <h2 class="rv" style="--d:.08s">Vertel ons wat je wilt vieren</h2>
       <p class="rv" style="--d:.16s">Elke bestelling stellen we op maat samen, afgestemd op je gezelschap, de gelegenheid en je wensen. Bel ons voor persoonlijk overleg of laat je aanvraag achter. Dan nemen we zo snel mogelijk contact met je op.</p>
-      <a class="btn gold bigcall rv" style="--d:.24s" href="tel:0318256104">Bel voor overleg (0318 256 104)</a>
-      <p class="small rv" style="--d:.3s">Of kom langs aan de toonbank: Bellestein 99, Ede.</p>
+      <a class="btn gold bigcall rv" style="--d:.24s" href="tel:0318256104">Bel voor overleg<span class="num">&nbsp;(0318 256 104)</span></a>
+      <p class="small rv" style="--d:.3s"><span class="numm">0318 256 104 · </span>Of kom langs aan de toonbank: Bellestein 99, Ede.</p>
     </div>
     <div class="rv" style="--d:.12s">
       <form class="form" id="fCatering" data-subject="Cateringaanvraag via de website" novalidate>
@@ -519,17 +521,19 @@ footer .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-
 </footer>
 
 <style>
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);background:rgba(250,248,245,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));gap:8px;transform:translateY(110%);transition:transform .45s var(--ease)}
-.mbar.show{transform:none}
-.mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;text-decoration:none;font:500 15px/1 "Plus Jakarta Sans",sans-serif;color:var(--ink);border:1px solid var(--line);background:#fff}
-.mbar a.call{background:var(--gold);border-color:var(--gold)}
-.mbar svg{width:18px;height:18px;flex:none}
-@media(max-width:900px){.mbar{display:grid}footer{padding-bottom:110px}}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;grid-template-columns:repeat(3,minmax(0,1fr));background:rgba(20,20,20,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(197,160,89,.35);padding:0 0 env(safe-area-inset-bottom,0px);transform:translateY(110%);transition:transform .45s var(--ease)}
+.mbar.show{transform:none}.mbar.show.hide{transform:translateY(110%)}
+.mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;padding:8px 4px;text-decoration:none;font:500 12.5px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.02em;color:var(--cream);white-space:nowrap}
+.mbar a+a{border-left:1px solid rgba(250,248,245,.1)}
+.mbar a.call{color:var(--gold)}
+.mbar a:active{background:rgba(250,248,245,.06)}
+.mbar svg{width:21px;height:21px;flex:none}
+@media(max-width:900px){.mbar{display:grid}footer{padding-bottom:104px}}
 </style>
 <nav class="mbar" id="mbar" aria-label="Snelle acties">
-  <a class="call" href="tel:0318256104"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Bel direct</a>
-  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bellestein%2099%2C%206714%20DP%20Ede" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route</a>
-  <a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Menu</a>
+  <a class="call" href="tel:0318256104" aria-label="Bel Prandium: 0318 256 104"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Bellen</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Bellestein%2099%2C%206714%20DP%20Ede" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route</a>
+  <a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 7h14M5 12h14M5 17h9"/></svg>Menu</a>
 </nav>
 
 <script>
@@ -571,6 +575,9 @@ footer .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-
   };
   tog.addEventListener('click', () => setMenu(!links.classList.contains('open')));
   addEventListener('scroll', onScroll, {passive: true});
+  const isField = el => el && el.matches && el.matches('input, textarea, select');
+  document.addEventListener('focusin', e => { if (isField(e.target)) mbar.classList.add('hide'); });
+  document.addEventListener('focusout', e => { if (isField(e.target)) mbar.classList.remove('hide'); });
 
   /* ---- Scroll-reveals ---- */
   const revealer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {

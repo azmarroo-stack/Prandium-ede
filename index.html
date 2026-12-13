@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Prandium Ede","description":"Lunchroom voor ontbijt, patisserie, lunch en catering aan het Bellestein in Ede.","telephone":"+31318256104","servesCuisine":["Ontbijt","Lunch","Patisserie","Marokkaans"],"address":{"@type":"PostalAddress","streetAddress":"Bellestein 99","postalCode":"6714 DP","addressLocality":"Ede","addressCountry":"NL"},"sameAs":["https://www.instagram.com/prandium_ede/"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Thursday","Saturday","Sunday"],"opens":"10:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"12:45"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"13:30","closes":"20:00"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Prandium Ede","description":"Lunchroom voor ontbijt, patisserie, lunch en catering aan het Bellestein in Ede.","telephone":"+31318256104","email":"info@prandiumede.nl","servesCuisine":["Ontbijt","Lunch","Patisserie","Marokkaans"],"address":{"@type":"PostalAddress","streetAddress":"Bellestein 99","postalCode":"6714 DP","addressLocality":"Ede","addressCountry":"NL"},"sameAs":["https://www.instagram.com/prandium_ede/"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Thursday","Saturday","Sunday"],"opens":"10:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"12:45"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"13:30","closes":"20:00"}]}</script>
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})},4000)</script>
 <style>
 /* Prandium: matzwart, crème en messing, editorial en rustig. Eén licht palet in beide thema's. */
@@ -344,6 +344,7 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
     </div>
     <div class="rv" style="--d:.12s">
       <form class="form" id="fCatering" data-subject="Cateringaanvraag via de website" novalidate>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <div class="two">
           <div class="field"><label for="c-naam">Naam</label><input id="c-naam" name="Naam" autocomplete="name" required></div>
           <div class="field"><label for="c-contact">Telefoon of e-mail</label><input id="c-contact" name="Telefoon of e-mail" autocomplete="email" required></div>
@@ -370,6 +371,7 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
 .c1 .lede{font-size:16.5px;margin-bottom:32px}
 .ig{display:inline-block;margin-top:28px;text-decoration:none;font-size:15px;color:var(--soft);border-bottom:1px solid var(--gold);padding-bottom:3px}
 .ig:hover{color:var(--ink)}
+.links2{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 0;max-width:none}.links2 .ig{margin:0}
 .map{position:relative;aspect-ratio:4/3;background:#EFECE6;overflow:hidden}
 .map::after{content:"";position:absolute;inset:0;border:1px solid var(--line);pointer-events:none}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.08) brightness(1.02) sepia(.12)}
@@ -418,7 +420,7 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
         <a class="btn gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bellestein%2099%2C%206714%20DP%20Ede" target="_blank" rel="noopener">Route plannen</a>
         <a class="btn" href="tel:0318256104">Bel 0318 256 104</a>
       </div>
-      <a class="ig rv" style="--d:.3s" href="https://www.instagram.com/prandium_ede/" target="_blank" rel="noopener">Volg @prandium_ede op Instagram →</a>
+      <p class="links2 rv" style="--d:.3s"><a class="ig" href="mailto:info@prandiumede.nl">info@prandiumede.nl</a><a class="ig" href="https://www.instagram.com/prandium_ede/" target="_blank" rel="noopener">Volg @prandium_ede op Instagram →</a></p>
     </div>
     <div class="map rv" style="--d:.12s" id="map">
       <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Bellestein 99</b><span>6714 DP Ede</span><span id="mapNote" class="note"></span></div>
@@ -442,6 +444,7 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
     <h2 class="rv" style="--d:.06s">Stel je vraag</h2>
     <p class="rv" style="--d:.12s">Voor een vraag of reservering. We reageren zo snel mogelijk. Moet het vandaag nog geregeld worden, bel ons dan even.</p>
     <form class="form rv" style="--d:.18s" id="fContact" data-subject="Bericht via de website" novalidate>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <div class="two">
         <div class="field"><label for="k-naam">Naam</label><input id="k-naam" name="Naam" autocomplete="name" required></div>
         <div class="field"><label for="k-contact">Telefoon of e-mail</label><input id="k-contact" name="Telefoon of e-mail" autocomplete="email" required></div>
@@ -469,7 +472,7 @@ footer .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-
     <div class="first"><a class="brand" href="#home"><b>PRANDIUM</b><span>ONTBIJT • PATISSERIE • LUNCH</span></a></div>
     <div><h4>Pagina's</h4><nav aria-label="Footer"><a href="#home">Home</a><a href="#catering">Catering</a><a href="#contact">Contact</a></nav></div>
     <div class="col"><h4>Bezoek</h4><span>Bellestein 99</span><span>6714 DP Ede</span></div>
-    <div class="col"><h4>Contact</h4><a href="tel:0318256104">0318 256 104</a><a href="https://www.instagram.com/prandium_ede/" target="_blank" rel="noopener">@prandium_ede</a></div>
+    <div class="col"><h4>Contact</h4><a href="tel:0318256104">0318 256 104</a><a href="mailto:info@prandiumede.nl">info@prandiumede.nl</a><a href="https://www.instagram.com/prandium_ede/" target="_blank" rel="noopener">@prandium_ede</a></div>
     <div class="base"><span>© <span id="yr">2026</span> Lunchroom Prandium Ede</span><span>Website door <a href="https://abwebstudio.nl" target="_blank" rel="noopener" style="color:#fff">AB Webstudio</a></span></div>
   </div>
 </footer>
@@ -477,9 +480,10 @@ footer .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-
 <script>
 {
   /* ---- Instellingen ----
-     web3formsKey: maak gratis een sleutel aan op web3forms.com met het e-mailadres van Prandium
-     en plak hem hier. Dan komen aanvragen en berichten direct in die mailbox binnen. */
-  const CONFIG = { web3formsKey: '' };
+     formEmail: hier komen alle aanvragen en berichten binnen (via formsubmit.co).
+     Let op: de allereerste inzending stuurt een activatiemail naar dit adres; klik daarin op
+     'Activate Form'. Daarna komt elk bericht direct binnen. */
+  const CONFIG = { formEmail: 'info@prandiumede.nl' };
   const PHONE = '0318 256 104', TEL = 'tel:0318256104';
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -685,16 +689,21 @@ footer .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-
       const btn = form.querySelector('.send');
       const label = btn.textContent;
       let sent = false;
-      if (CONFIG.web3formsKey) {
+      if (data._honey) return; /* spamfilter: dit verborgen veld vullen alleen robots in */
+      delete data._honey;
+      if (CONFIG.formEmail) {
         btn.disabled = true; btn.textContent = 'Bezig met versturen…';
+        const contact = data['Telefoon of e-mail'] || '';
+        const payload = {...data, _subject: form.dataset.subject, _template: 'table', _captcha: 'false'};
+        if (contact.includes('@')) payload._replyto = contact.trim();
         try {
-          const res = await fetch('https://api.web3forms.com/submit', {
+          const res = await fetch('https://formsubmit.co/ajax/' + CONFIG.formEmail.trim(), {
             method: 'POST',
             headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-            body: JSON.stringify({access_key: CONFIG.web3formsKey, subject: form.dataset.subject, from_name: 'Website Prandium', ...data})
+            body: JSON.stringify(payload)
           });
           const out = await res.json().catch(() => ({}));
-          sent = res.ok && out.success !== false;
+          sent = res.ok && String(out.success) === 'true';
         } catch (err) { sent = false; }
         btn.disabled = false; btn.textContent = label;
       }

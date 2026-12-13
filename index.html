@@ -248,6 +248,15 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
 .card a{align-self:flex-start;margin-top:18px;text-decoration:none;font-weight:500;font-size:15px;border-bottom:1px solid var(--gold);padding-bottom:4px}
 .card a:hover{color:var(--goldt)}
 @media(max-width:900px){.cards{grid-template-columns:1fr}}
+.card{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}.card:hover{transform:translateY(-4px);box-shadow:0 24px 48px -32px rgba(20,20,20,.35)}
+.how{margin-top:clamp(64px,8vw,110px)}
+.steps3{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);position:relative}
+.steps3::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:linear-gradient(90deg,var(--gold),rgba(197,160,89,.25))}
+.steps3 li{position:relative;padding-top:38px}
+.steps3 .mk{position:absolute;top:0;left:0;width:15px;height:15px;background:var(--sand);border:1px solid var(--gold);transform:rotate(45deg)}
+.steps3 li:first-child .mk{background:var(--gold)}
+.steps3 h3{font-size:clamp(26px,2.4vw,32px);margin-bottom:10px}.steps3 p{color:var(--soft);margin:0}
+@media(max-width:760px){.steps3{grid-template-columns:1fr}.steps3::before{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(180deg,var(--gold),rgba(197,160,89,.25))}.steps3 li{padding:0 0 0 40px}}
 </style>
 <main id="catering" data-view data-title="Catering op locatie in Ede – Prandium" hidden>
 <section class="phero band">
@@ -255,7 +264,7 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
     <div>
       <span class="kick rv">Catering · Ede en omgeving</span>
       <h1 class="rv" style="--d:.08s" tabindex="-1">Ambachtelijke catering <em>op locatie</em> in Ede.</h1>
-      <p class="lede rv" style="--d:.16s">Vers bereide schalen voor vergaderingen, verjaardagen en feesten. Met de hand gemaakt in onze eigen keuken en royaal opgemaakt, voor tien gasten of voor honderd.</p>
+      <p class="lede rv" style="--d:.16s">Vers bereide schalen voor vergaderingen, verjaardagen en feesten. Met de hand gemaakt in onze eigen keuken en royaal opgemaakt.</p>
       <div class="cta rv" style="--d:.24s">
         <a class="btn gold" href="#offerte">Offerte aanvragen</a>
         <a class="btn" href="tel:0318256104">Bel voor overleg</a>
@@ -287,6 +296,14 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
         <p>Uitgebreide selectie dagvers gebak en zoetigheden uit eigen vitrine.</p>
         <a href="#offerte" data-pick="Patisserie &amp; zoete buffetten">Aanvragen →</a>
       </article>
+    </div>
+    <div class="how">
+      <span class="kick rv">Zo werkt het</span>
+      <ol class="steps3">
+        <li class="rv"><span class="mk"></span><h3>Vertel je wensen</h3><p>Via het formulier of telefonisch: de gelegenheid, de datum en het aantal gasten.</p></li>
+        <li class="rv" style="--d:.12s"><span class="mk"></span><h3>We stemmen af</h3><p>Samen kiezen we de samenstelling en de hoeveelheden die bij jouw gezelschap passen.</p></li>
+        <li class="rv" style="--d:.24s"><span class="mk"></span><h3>Vers bereid</h3><p>Op de dag zelf maken we alles vers klaar in onze eigen keuken.</p></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -346,94 +363,93 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
 
 <!-- ============ CONTACT ============ -->
 <style>
-.chead{padding-top:clamp(130px,15vw,180px);padding-bottom:clamp(40px,5vw,64px)}
-.chead .lede{margin:0}
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,6vw,96px);align-items:start;padding-bottom:clamp(72px,9vw,120px)}
-.info{display:grid;gap:0;border-top:1px solid var(--ink)}
-.info .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
-.info .lab{font:500 22px/1.2 "Cormorant Garamond",Georgia,serif}
-.info p{margin:0;color:var(--soft)}
-.info .val{font-size:17px;color:var(--ink)}
-.info a.val{text-decoration:none;border-bottom:1px solid var(--gold)}.info a.val:hover{color:var(--goldt)}
-.state{display:flex;align-items:center;font-size:14.5px;margin-bottom:10px}
-.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
-.hours td{padding:8px 0;border-bottom:1px solid var(--line);color:var(--soft);vertical-align:top}
-.hours td:last-child{text-align:right}
-.hours tr:last-child td{border-bottom:0}
-.hours tr.today td{color:var(--ink);font-weight:600}
-.hours tr.today td:first-child::after{content:" · vandaag";font-weight:500;color:var(--goldt)}
-.note{font-size:13.5px;color:var(--soft);margin-top:8px}
-.mapcol{position:sticky;top:104px;display:grid;gap:16px}
-.map{position:relative;aspect-ratio:4/5;background:var(--sand);border:1px solid var(--line);overflow:hidden}
+.c1{padding-top:clamp(130px,15vw,180px)}
+.c1 .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.c1 h1{margin-bottom:22px}
+.addr{font:500 clamp(30px,3.2vw,40px)/1.15 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
+.c1 .lede{font-size:16.5px;margin-bottom:32px}
+.ig{display:inline-block;margin-top:28px;text-decoration:none;font-size:15px;color:var(--soft);border-bottom:1px solid var(--gold);padding-bottom:3px}
+.ig:hover{color:var(--ink)}
+.map{position:relative;aspect-ratio:4/3;background:#EFECE6;overflow:hidden}
+.map::after{content:"";position:absolute;inset:0;border:1px solid var(--line);pointer-events:none}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.08) brightness(1.02) sepia(.12)}
-.map .ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:24px;color:var(--soft)}
-.map .ph svg{width:40px;height:40px;color:var(--gold)}
+.map .ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:24px;color:var(--soft)}
+.map .ph svg{width:38px;height:38px;color:var(--gold)}
 .map .ph b{font:500 28px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
-.mapcol .btn{width:100%;min-height:60px}
-@media(max-width:900px){.cgrid{grid-template-columns:1fr}.mapcol{position:static}.map{aspect-ratio:4/3}}
-@media(max-width:480px){.info .row{grid-template-columns:1fr;gap:6px}}
-.cform{background:var(--sand)}
-.cform .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,112px);align-items:start}
-.cform p{color:var(--soft)}
-@media(max-width:900px){.cform .wrap{grid-template-columns:1fr}}
+@media(max-width:900px){.c1 .wrap{grid-template-columns:1fr}}
+
+.c2{background:var(--ink);color:var(--cream)}
+.now{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font:500 clamp(40px,5vw,64px)/1.05 "Cormorant Garamond",Georgia,serif;color:#fff;margin:0 0 clamp(36px,4vw,56px)}
+.now em{font-style:italic;color:var(--gold)}
+.pulse{position:relative;width:14px;height:14px;border-radius:50%;background:#7d7a74;align-self:center;flex:none}
+.pulse.open{background:#6fb069}.pulse.closed{background:#c4674a}
+.pulse.open::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #6fb069;animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.8);opacity:0}}
+.tl{position:relative;margin:0 0 clamp(48px,5vw,72px);padding-top:14px}
+.tl .track{position:relative;height:2px;background:var(--dline)}
+.tl .seg{position:absolute;top:-1px;height:4px;background:var(--gold);border-radius:2px}
+.tl .me{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 4px rgba(197,160,89,.35);transition:left 1s var(--ease)}
+.tl .ticks{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:#8a8276;font-variant-numeric:tabular-nums}
+.tl .off{font-size:15px;color:var(--dsoft);margin:0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--dline)}
+.week div{padding:20px 12px 4px 0;border-top:2px solid transparent;margin-top:-1px}
+.week b{display:block;font:500 24px/1.1 "Cormorant Garamond",Georgia,serif;color:#fff;margin-bottom:8px}
+.week span{display:block;font-size:14px;line-height:1.6;color:var(--dsoft);font-variant-numeric:tabular-nums}
+.week .shut span{color:#6f685f}
+.week .today{border-top-color:var(--gold)}.week .today b{color:var(--gold)}.week .today span{color:#fff}
+.c2 .note{margin:28px 0 0;font-size:14px;color:#8a8276}
+@media(max-width:760px){.week{grid-template-columns:1fr}.week div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-top:0;border-bottom:1px solid var(--dline);margin:0}.week b{margin:0;font-size:22px}.week span{text-align:right}.week .today{border-bottom-color:var(--gold)}}
+
+.c3 .inner{max-width:680px;margin:0 auto;text-align:center}
+.c3 .inner > p{margin:0 auto 40px;color:var(--soft)}
+.c3 .form{text-align:left}
+.c3 .send{justify-self:center}
+.c3 .priv{text-align:center}
 </style>
 <main id="contact" data-view data-title="Contact en openingstijden – Prandium Ede" hidden>
-<section class="chead band">
+<section class="c1 band">
   <div class="wrap">
-    <span class="kick rv">Contact</span>
-    <h1 class="rv" style="--d:.08s" tabindex="-1">We zien je graag <em>aan het Bellestein</em>.</h1>
-    <p class="lede rv" style="--d:.16s">Voor vragen, reserveringen of een bestelling: bel ons, stuur een bericht of kom gewoon langs.</p>
-  </div>
-</section>
-<section style="padding-inline:max(5vw,16px)">
-  <div class="wrap cgrid">
-    <div class="info rv">
-      <div class="row"><span class="lab">Adres</span><div><p class="val">Bellestein 99<br>6714 DP Ede</p><p style="margin-top:8px">Gratis en ruim parkeren direct voor de deur. Volledig rolstoeltoegankelijk.</p></div></div>
-      <div class="row"><span class="lab">Telefoon</span><div><a class="val" href="tel:0318256104">0318 256 104</a></div></div>
-      <div class="row"><span class="lab">Instagram</span><div><a class="val" href="https://www.instagram.com/prandium_ede/" target="_blank" rel="noopener">@prandium_ede</a></div></div>
-      <div class="row"><span class="lab">Openingstijden</span>
-        <div>
-          <div class="state"><span class="dot js-dot"></span><span class="js-full">Bekijk de tijden hieronder</span></div>
-          <table class="hours" id="hours">
-            <tr data-d="1"><td>Maandag</td><td>10:00 – 20:00</td></tr>
-            <tr data-d="2"><td>Dinsdag</td><td>Gesloten</td></tr>
-            <tr data-d="3"><td>Woensdag</td><td>10:00 – 20:00</td></tr>
-            <tr data-d="4"><td>Donderdag</td><td>10:00 – 20:00</td></tr>
-            <tr data-d="5"><td>Vrijdag</td><td>10:00 – 12:45<br>13:30 – 20:00</td></tr>
-            <tr data-d="6"><td>Zaterdag</td><td>10:00 – 20:00</td></tr>
-            <tr data-d="0"><td>Zondag</td><td>10:00 – 20:00</td></tr>
-          </table>
-          <p class="note">Op vrijdag zijn we tussen de middag kort gesloten.</p>
-        </div>
+    <div>
+      <span class="kick rv">Contact</span>
+      <h1 class="rv" style="--d:.06s" tabindex="-1">Kom <em>langs</em>.</h1>
+      <p class="addr rv" style="--d:.12s">Bellestein 99<br>6714 DP Ede</p>
+      <p class="lede rv" style="--d:.18s">Gratis parkeren voor de deur en volledig rolstoeltoegankelijk.</p>
+      <div class="cta rv" style="--d:.24s">
+        <a class="btn gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bellestein%2099%2C%206714%20DP%20Ede" target="_blank" rel="noopener">Route plannen</a>
+        <a class="btn" href="tel:0318256104">Bel 0318 256 104</a>
       </div>
+      <a class="ig rv" style="--d:.3s" href="https://www.instagram.com/prandium_ede/" target="_blank" rel="noopener">Volg @prandium_ede op Instagram →</a>
     </div>
-    <div class="mapcol rv" style="--d:.12s">
-      <div class="map" id="map">
-        <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Bellestein 99</b><span>6714 DP Ede</span><span id="mapNote" class="note"></span></div>
-      </div>
-      <a class="btn gold" href="https://www.google.com/maps/search/?api=1&amp;query=Bellestein%2099%2C%206714%20DP%20Ede" target="_blank" rel="noopener">Open in Google Maps</a>
+    <div class="map rv" style="--d:.12s" id="map">
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Bellestein 99</b><span>6714 DP Ede</span><span id="mapNote" class="note"></span></div>
     </div>
   </div>
 </section>
-<section class="cform band" id="vraag">
+
+<section class="c2 band dark" id="tijden">
   <div class="wrap">
-    <div class="rv">
-      <span class="kick">Stel je vraag</span>
-      <h2>Een vraag of reservering?</h2>
-      <p>Laat een bericht achter, dan reageren we zo snel mogelijk. Voor iets dat vandaag nog geregeld moet worden kun je ons het beste bellen.</p>
-    </div>
-    <div class="rv" style="--d:.12s">
-      <form class="form" id="fContact" data-subject="Bericht via de website" novalidate>
-        <div class="two">
-          <div class="field"><label for="k-naam">Naam</label><input id="k-naam" name="Naam" autocomplete="name" required></div>
-          <div class="field"><label for="k-contact">Telefoon of e-mail</label><input id="k-contact" name="Telefoon of e-mail" autocomplete="email" required></div>
-        </div>
-        <div class="field"><label for="k-soort">Onderwerp</label><select id="k-soort" name="Onderwerp"><option>Algemene vraag</option><option>Reservering</option><option>Bestelling</option></select></div>
-        <div class="field"><label for="k-bericht">Bericht</label><textarea id="k-bericht" name="Bericht" rows="4" required></textarea></div>
-        <button class="btn gold send" type="submit">Bericht versturen</button>
-        <p class="priv">We gebruiken je gegevens alleen om je vraag te beantwoorden.</p>
-      </form>
-    </div>
+    <span class="kick rv">Openingstijden</span>
+    <p class="now rv" style="--d:.06s" aria-live="polite"><span class="pulse js-dot"></span><span class="js-state">Openingstijden</span><em class="js-when-plain"></em></p>
+    <div class="tl rv" style="--d:.12s" id="tl" aria-hidden="true"></div>
+    <div class="week rv" style="--d:.18s" id="week" aria-label="Openingstijden per dag"></div>
+    <p class="note rv">Op vrijdag zijn we tussen de middag kort gesloten.</p>
+  </div>
+</section>
+
+<section class="c3 band" id="vraag">
+  <div class="inner">
+    <span class="kick rv">Liever een bericht?</span>
+    <h2 class="rv" style="--d:.06s">Stel je vraag</h2>
+    <p class="rv" style="--d:.12s">Voor een vraag of reservering. We reageren zo snel mogelijk. Moet het vandaag nog geregeld worden, bel ons dan even.</p>
+    <form class="form rv" style="--d:.18s" id="fContact" data-subject="Bericht via de website" novalidate>
+      <div class="two">
+        <div class="field"><label for="k-naam">Naam</label><input id="k-naam" name="Naam" autocomplete="name" required></div>
+        <div class="field"><label for="k-contact">Telefoon of e-mail</label><input id="k-contact" name="Telefoon of e-mail" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="k-bericht">Bericht</label><textarea id="k-bericht" name="Bericht" rows="4" required></textarea></div>
+      <button class="btn gold send" type="submit">Bericht versturen</button>
+      <p class="priv">We gebruiken je gegevens alleen om je vraag te beantwoorden.</p>
+    </form>
   </div>
 </section>
 </main>
@@ -577,30 +593,51 @@ footer .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-
   barObserver.observe(tablist);
   if (document.fonts) document.fonts.ready.then(placeBar);
 
-  /* ---- Openingstijden (minuten na middernacht; houd gelijk met de tabel op de contactpagina) ---- */
+  /* ---- Openingstijden: pas ze alleen hier aan (minuten na middernacht, 600 = 10:00).
+         0 = zondag, 1 = maandag ... 6 = zaterdag. Een lege lijst [] betekent gesloten. ---- */
   const H = {0: [[600, 1200]], 1: [[600, 1200]], 2: [], 3: [[600, 1200]], 4: [[600, 1200]], 5: [[600, 765], [810, 1200]], 6: [[600, 1200]]};
   const dayNames = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  const dayShort = ['Zo', 'Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za'];
   const hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-  const now = new Date();
-  const d = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
-  const slot = H[d].find(([a, b]) => mins >= a && mins < b);
-  let state, when = '', cls;
-  if (slot) { cls = 'open'; state = 'Nu geopend'; when = 'tot ' + hm(slot[1]); }
-  else {
-    cls = 'closed'; state = 'Nu gesloten';
-    const later = H[d].find(([a]) => a > mins);
-    if (later) when = 'weer open om ' + hm(later[0]);
-    else for (let i = 1; i <= 7; i++) {
-      const nd = (d + i) % 7;
-      if (H[nd].length) { when = 'opent ' + (i === 1 ? 'morgen' : dayNames[nd]) + ' om ' + hm(H[nd][0][0]); break; }
+  /* altijd de tijd in Nederland, ook als de bezoeker in een andere tijdzone zit */
+  const amsNow = () => {
+    try {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Amsterdam', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+      return {d: {Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6}[p.weekday], m: +p.hour * 60 + +p.minute};
+    } catch (e) { const n = new Date(); return {d: n.getDay(), m: n.getHours() * 60 + n.getMinutes()}; }
+  };
+  const week = document.getElementById('week');
+  week.innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => `<div data-d="${i}"${H[i].length ? '' : ' class="shut"'}><b>${dayShort[i]}<span class="sr" style="position:absolute;left:-9999px">${dayNames[i].slice(2)}</span></b><span>${H[i].length ? H[i].map(([a, b]) => hm(a) + ' – ' + hm(b)).join('<br>') : 'Gesloten'}</span></div>`).join('');
+  const T0 = 540, T1 = 1260; /* tijdlijn van 09:00 tot 21:00 */
+  const pct = m => Math.max(0, Math.min(100, (m - T0) / (T1 - T0) * 100));
+  const updateHours = () => {
+    const {d, m: mins} = amsNow();
+    const slot = H[d].find(([a, b]) => mins >= a && mins < b);
+    let state, when = '', cls;
+    if (slot) { cls = 'open'; state = 'Nu geopend'; when = 'tot ' + hm(slot[1]); }
+    else {
+      cls = 'closed'; state = 'Nu gesloten';
+      const later = H[d].find(([a]) => a > mins);
+      if (later) when = 'weer open om ' + hm(later[0]);
+      else for (let i = 1; i <= 7; i++) {
+        const nd = (d + i) % 7;
+        if (H[nd].length) { when = 'opent ' + (i === 1 ? 'morgen' : dayNames[nd]) + ' om ' + hm(H[nd][0][0]); break; }
+      }
     }
-  }
-  document.querySelectorAll('.js-dot').forEach(e => e.classList.add(cls));
-  document.querySelectorAll('.js-state').forEach(e => { e.textContent = state; });
-  document.querySelectorAll('.js-when').forEach(e => { e.textContent = '· ' + when; });
-  document.querySelectorAll('.js-full').forEach(e => { e.textContent = state + ' · ' + when; });
-  const todayRow = document.querySelector(`#hours tr[data-d="${d}"]`);
-  if (todayRow) todayRow.classList.add('today');
+    document.querySelectorAll('.js-dot').forEach(e => { e.classList.remove('open', 'closed'); e.classList.add(cls); });
+    document.querySelectorAll('.js-state').forEach(e => { e.textContent = state; });
+    document.querySelectorAll('.js-when').forEach(e => { e.textContent = '· ' + when; });
+    document.querySelectorAll('.js-when-plain').forEach(e => { e.textContent = when; });
+    week.querySelectorAll('[data-d]').forEach(c => c.classList.toggle('today', +c.dataset.d === d));
+    const tl = document.getElementById('tl');
+    if (!H[d].length) { tl.innerHTML = '<p class="off">Vandaag zijn we gesloten.</p>'; return; }
+    const ticks = [540, 720, 900, 1080, 1260].map(t => `<span>${hm(t)}</span>`).join('');
+    const segs = H[d].map(([a, b]) => `<i class="seg" style="left:${pct(a)}%;width:${pct(b) - pct(a)}%"></i>`).join('');
+    const me = mins >= T0 && mins <= T1 ? `<i class="me" style="left:${pct(mins)}%"></i>` : '';
+    tl.innerHTML = `<div class="track">${segs}${me}</div><div class="ticks">${ticks}</div>`;
+  };
+  updateHours();
+  setInterval(updateHours, 60000);
 
   /* ---- Kaart: op de live site een ingesloten Google Maps-kaart in grijstinten ---- */
   let framed = true;
@@ -618,6 +655,7 @@ footer .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-
 
   /* ---- Formulieren ---- */
   const pad = n => String(n).padStart(2, '0');
+  const now = new Date();
   document.getElementById('c-datum').min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
   function pick(label) {
     const t = document.getElementById('c-wens');

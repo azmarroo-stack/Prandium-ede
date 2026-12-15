@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prandium Ede</title>
-<meta name="claude:search" content="Website van Lunchroom Prandium in Ede met vier pagina's: een simpele Home waar je direct kunt bellen, een route plant en de populairste gerechten met prijzen ziet, een volledige Menukaart, Catering met schalen en een offerteformulier, en Contact met openingstijden, kaart en contactformulier. Strak crème-zwart-goud, editorial typografie, vaste belbalk op de telefoon. Restaurantwebsite, lunchroom-site, cateringpagina.">
+<meta name="claude:search" content="Website van Lunchroom Prandium in Ede met vier pagina's: een strakke Home met de vitrine, direct bellen en route, de populairste gerechten met prijzen, huisgemaakte patisserie en openingstijden met een foto van de winkel; een volledige Menukaart, Catering met offerteformulier en Contact. Crème, zwart en goud, editorial typografie, vaste belbalk op de telefoon. Restaurantwebsite, lunchroom-site.">
 <meta name="description" content="Lunchroom Prandium, Bellestein 99 in Ede: ambachtelijk ontbijt, panini's, wraps, Marokkaanse hartige specialiteiten, huisgemaakte patisserie en catering op locatie. Gratis parkeren in de buurt.">
 <meta property="og:title" content="Prandium Ede – ontbijt, patisserie & lunch">
 <meta property="og:description" content="Ambachtelijk ontbijt, rijke lunch, huisgemaakte patisserie en catering aan het Bellestein in Ede.">
@@ -119,35 +119,48 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
 <main id="home" data-view data-title="Prandium Ede">
 
 <style>
-.hero{padding-top:clamp(112px,11vw,150px);padding-bottom:clamp(48px,6vw,88px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
-.hero h1{margin-bottom:18px}
-.hero .lede{margin-bottom:22px}
-.status{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px 8px;padding:10px 16px;margin-bottom:28px;border:1px solid var(--line);background:#fff;font-size:15px;color:var(--soft);text-decoration:none;transition:border-color .3s var(--ease)}
-.status:hover{border-color:var(--gold)}.status b{color:var(--ink);font-weight:600}.status .dot{margin-right:0}
+.hero{background:var(--cream)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) min(44vw,620px);min-height:min(100vh,880px)}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(120px,12vw,150px) clamp(32px,5vw,88px) clamp(40px,5vw,64px) max(5vw,16px,calc(50vw - 620px))}
+.hero h1{font-size:clamp(42px,4.8vw,72px);margin-bottom:20px}
+.hero .lede{margin-bottom:32px}
 .acts3{display:flex;flex-wrap:wrap;gap:12px}
-.t-short{display:none}
-.photo{position:relative;justify-self:end;width:100%;max-width:460px;padding:0 16px 16px 0}
-.photo::before{content:"";position:absolute;inset:16px 0 0 16px;border:1px solid var(--gold)}
-.photo img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;background:#EFECE6}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.photo{justify-self:stretch;max-width:none;padding:0}.photo::before{display:none}.photo img{aspect-ratio:16/10;object-position:center 40%}}
-@media(max-width:600px){.acts3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acts3 .first{grid-column:1/-1}.acts3 .btn{padding:0 12px}.t-long{display:none}.t-short{display:inline}}
+.t-short,.m-only{display:none!important}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.facts3 a{display:grid;gap:2px;align-content:start;padding:20px 16px 0 0;text-decoration:none}
+.facts3 a+a{padding-left:20px;border-left:1px solid var(--line)}
+.facts3 .lab{font:italic 500 18px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--goldt);margin-bottom:4px}
+.facts3 .val{display:flex;align-items:center;flex-wrap:wrap;gap:0 2px;font-weight:600;color:var(--ink);transition:color .3s var(--ease)}
+.facts3 .sub{font-size:14px;color:var(--soft)}
+.facts3 a:hover .val{color:var(--goldt)}
+.hero .pic{position:relative;margin-top:80px;background:#1b1b1b;overflow:hidden}
+.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.hero .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,rgba(20,20,20,.8));pointer-events:none}
+.hero .cap{position:absolute;left:clamp(20px,2.6vw,36px);bottom:clamp(18px,2.4vw,32px);z-index:1;display:flex;align-items:center;gap:14px;color:var(--cream);font:italic 500 22px/1.2 "Cormorant Garamond",Georgia,serif}
+.hero .cap::before{content:"";width:32px;height:1px;background:var(--gold)}
+@media(max-width:900px){.hero .grid{grid-template-columns:1fr;min-height:0}.hero .txt{padding:108px max(5vw,16px) 36px}.hero .pic{margin-top:0;aspect-ratio:4/3}.hero .pic img{object-position:center 60%}}
+@media(max-width:600px){.acts3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.acts3 .first{grid-column:1/-1}.acts3 .btn{padding:0 12px}.t-long,.d-only{display:none!important}.t-short{display:inline!important}.m-only{display:inline-flex!important}.facts3{grid-template-columns:1fr;margin-top:26px}.facts3 a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:16px 0 0}.facts3 .lab{margin:0}}
 </style>
-<section class="hero band">
-  <div class="wrap">
-    <div>
+<section class="hero">
+  <div class="grid">
+    <div class="txt">
       <span class="kick">Lunchroom · Bellestein 99, Ede</span>
       <h1 tabindex="-1">Ontbijt, lunch &amp; <em>huisgemaakte patisserie</em> in Ede.</h1>
-      <p class="lede">Panini's, wraps, msamen, een uitgebreid ontbijt en Marokkaanse hartige specialiteiten. Elke dag vers bereid.</p>
-      <a class="status" href="#info"><span class="dot js-dot"></span><b class="js-state">Openingstijden</b><span class="js-when"></span></a>
+      <p class="lede">Panini's, wraps, msamen, een uitgebreid ontbijt en Marokkaanse hartige specialiteiten. Elke dag vers bereid in onze eigen keuken.</p>
       <div class="acts3">
         <a class="btn gold first" href="#menukaart">Bekijk de menukaart</a>
-        <a class="btn" href="tel:0318256104" aria-label="Bel Prandium: 0318 256 104"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="t-long">Bel 0318 256 104</span><span class="t-short">Bellen</span></a>
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bellestein%2099%2C%206714%20DP%20Ede" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Route</a>
+        <a class="btn m-only" href="tel:0318256104" aria-label="Bel Prandium: 0318 256 104"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Bellen</a>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bellestein%2099%2C%206714%20DP%20Ede" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="t-long">Route plannen</span><span class="t-short">Route</span></a>
+      </div>
+      <div class="facts3">
+        <a href="#info"><span class="lab">Vandaag</span><span class="val"><span class="dot js-dot"></span><span class="js-state">Openingstijden</span></span><span class="sub js-when-plain">Dinsdag gesloten</span></a>
+        <a class="d-only" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bellestein%2099%2C%206714%20DP%20Ede" target="_blank" rel="noopener"><span class="lab">Adres</span><span class="val">Bellestein 99</span><span class="sub">6714 DP Ede</span></a>
+        <a class="d-only" href="tel:0318256104"><span class="lab">Bellen</span><span class="val">0318 256 104</span><span class="sub">Vragen en bestellen</span></a>
       </div>
     </div>
-    <div class="photo">
-      <img class="object-cover bg-[#EFECE6]" src="./hero1.jpg" alt="Huisgemaakte patisserie van Prandium" width="800" height="1000" fetchpriority="high">
+    <div class="pic">
+      <img src="./vitrine.jpg" alt="De vitrine van Prandium met dagverse taarten, gebak en desserts" width="819" height="1530" fetchpriority="high">
+      <span class="cap">Dagvers in onze vitrine</span>
     </div>
   </div>
 </section>
@@ -223,26 +236,66 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
 </section>
 
 <style>
+.pat .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 48px;margin-bottom:clamp(32px,4vw,52px)}
+.pat .head h2{margin:0}
+.pat .head p{color:var(--soft);margin:0;max-width:44ch}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,20px)}
+.tile{display:grid;place-items:center;aspect-ratio:1/1;padding:clamp(4px,1.4vw,18px);background:var(--sand);overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:contain;transition:transform .9s var(--ease)}
+.tile:hover img{transform:scale(1.05)}
+.pat .more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:clamp(28px,3vw,40px);padding-top:24px;border-top:1px solid var(--line)}
+.pat .more p{margin:0;color:var(--soft)}
+.pat .more a:not(.btn){font-weight:500;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px;white-space:nowrap}
+.pat .more a:not(.btn):hover{color:var(--goldt)}
+</style>
+<section class="pat band">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kick">Uit eigen keuken</span><h2>Huisgemaakte patisserie</h2></div>
+      <p>Elke dag vers gemaakt. Kom kijken wat er vandaag in de vitrine ligt, of bestel een schaal voor thuis of op kantoor.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><img src="./baklava-rol.webp" alt="Huisgemaakte baklava-rol met amandel" width="800" height="670" loading="lazy"></div>
+      <div class="tile"><img src="./notenreep.webp" alt="Notenreep met chocolade" width="900" height="496" loading="lazy"></div>
+      <div class="tile"><img src="./suikerkrul.webp" alt="Krokante krul uit de vitrine" width="800" height="604" loading="lazy"></div>
+    </div>
+    <div class="more">
+      <p>Schalen voor vergaderingen, verjaardagen en feesten.</p>
+      <a href="#catering">Bekijk catering →</a>
+    </div>
+  </div>
+</section>
+
+<style>
 .visit{background:var(--sand)}
-.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(44px,6vw,96px);align-items:start}
-.visit h2{margin-bottom:24px}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.95fr);gap:clamp(32px,4vw,64px);align-items:start}
+.visit h2{font-size:clamp(34px,3.2vw,44px);margin-bottom:22px}
+.v-photo{position:relative;margin:0;aspect-ratio:570/610;overflow:hidden;background:#d9d2c6}
+.v-photo img{width:100%;height:100%;object-fit:cover}
+.v-photo figcaption{position:absolute;left:0;bottom:0;padding:10px 16px;background:var(--ink);color:var(--cream);font-size:14px}
 .hours{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.hours li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .hours li span:last-child{text-align:right;color:var(--soft)}
 .hours .shut span:last-child{color:#a0988c}
 .hours .today{font-weight:600;border-bottom-color:var(--gold)}.hours .today span:first-child{color:var(--goldt)}.hours .today span:last-child{color:var(--ink)}
-.visit .note{font-size:14px;color:var(--soft);margin:16px 0 0}
-.where .addr{font:500 clamp(30px,3vw,40px)/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 20px}
-.perks{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:10px;color:var(--soft)}
+.visit .note{font-size:14px;color:var(--soft);margin:14px 0 0}
+.where .addr{font:500 clamp(28px,2.6vw,36px)/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 18px}
+.perks{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px;color:var(--soft)}
 .perks li{display:flex;gap:12px;align-items:baseline}
 .perks li::before{content:"";flex:none;width:6px;height:6px;background:var(--gold);transform:rotate(45deg) translateY(-2px)}
-.where .ig{display:inline-block;margin-top:24px;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px}
+.where .stack2{display:grid;gap:12px}
+.where .ig{display:inline-block;margin-top:22px;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px}
 .where .ig:hover{color:var(--ink)}
-@media(max-width:860px){.visit .wrap{grid-template-columns:1fr}}
+@media(max-width:1080px){.visit .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.v-photo{grid-column:1/-1;aspect-ratio:16/8}.v-photo img{object-position:center 30%}}
+@media(max-width:700px){.visit .wrap{grid-template-columns:1fr}.v-photo{order:3;aspect-ratio:4/3}.where{order:1}.v-hours{order:2}}
 </style>
 <section class="visit band" id="info" aria-label="Openingstijden en adres">
   <div class="wrap">
-    <div>
+    <figure class="v-photo">
+      <img src="./winkel.jpg" alt="De winkel van Prandium aan het Bellestein 99 in Ede" width="570" height="610" loading="lazy">
+      <figcaption>Bellestein 99, Ede</figcaption>
+    </figure>
+    <div class="v-hours">
       <span class="kick">Openingstijden</span>
       <h2>Wanneer zijn we open?</h2>
       <ul class="hours js-week">
@@ -261,25 +314,12 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}img{max-width:100%;height:auto;d
       <h2>Kom langs</h2>
       <p class="addr">Bellestein 99<br>6714 DP Ede</p>
       <ul class="perks"><li>Gratis parkeren in de buurt</li><li>Volledig rolstoeltoegankelijk</li><li>Terras bij mooi weer</li></ul>
-      <div class="cta">
+      <div class="stack2">
         <a class="btn gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bellestein%2099%2C%206714%20DP%20Ede" target="_blank" rel="noopener">Route plannen</a>
         <a class="btn" href="tel:0318256104" aria-label="Bel Prandium: 0318 256 104"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>0318 256 104</a>
       </div>
       <a class="ig" href="https://www.instagram.com/prandium_ede/" target="_blank" rel="noopener">Volg ons op Instagram: @prandium_ede</a>
     </div>
-  </div>
-</section>
-
-<style>
-.strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:clamp(24px,3vw,36px) clamp(24px,3vw,40px);border:1px solid var(--gold);text-decoration:none;transition:background .3s var(--ease)}
-.strip:hover{background:var(--sand)}
-.strip .kick{margin-bottom:4px}
-.strip b{display:block;font:500 clamp(26px,2.8vw,36px)/1.1 "Cormorant Garamond",Georgia,serif}
-.strip .go{font-weight:500;font-size:15px;border-bottom:1px solid var(--gold);padding-bottom:4px;white-space:nowrap}
-</style>
-<section class="band" style="padding-block:clamp(48px,6vw,88px)">
-  <div class="wrap">
-    <a class="strip" href="#catering"><span><span class="kick">Catering</span><b>Schalen voor kantoor, feest of familie</b></span><span class="go">Bekijk catering →</span></a>
   </div>
 </section>
 </main>

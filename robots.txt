@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://prandiumede.nl/sitemap.xml
+Sitemap: https://www.prandiumede.nl/sitemap.xml

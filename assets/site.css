@@ -475,6 +475,10 @@ body.locked{overflow:hidden}
 .ftr .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-top:24px;margin-top:16px;border-top:1px solid var(--lijn-d);font-size:14px}
 .ftr .base a{color:var(--suiker);text-decoration:underline;text-decoration-color:rgba(247,243,236,.35);text-underline-offset:3px}
 .ftr .base a:hover{text-decoration-color:var(--honing)}
+.ftr .base .by{display:inline-flex;align-items:center;gap:12px}
+.ftr .base .by a{display:inline-flex;text-decoration:none;opacity:.92;transition:opacity .2s}
+.ftr .base .by a:hover{opacity:1}
+.ftr .base .by img{width:151px;height:30px}
 @media (max-width:900px){.ftr .wrap{grid-template-columns:1fr 1fr}.ftr .first{grid-column:1/-1}}
 @media (max-width:520px){.ftr .wrap{grid-template-columns:1fr}}
 

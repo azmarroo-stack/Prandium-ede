@@ -1,6 +1,6 @@
 # prandiumede.nl
 
-Website van Lunchroom Prandium Ede. Gewone HTML, CSS en JavaScript, zonder build-stap of andere pakketten. Gehost via Vercel.
+Website van Lunchroom Prandium Ede. Gewone HTML, CSS en JavaScript, zonder build-stap of andere pakketten. Gehost via Cloudflare (instellingen in `wrangler.jsonc` en `_headers`).
 
 ## Pagina's
 

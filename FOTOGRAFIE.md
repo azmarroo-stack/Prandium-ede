@@ -36,4 +36,4 @@ Elke foto staat in de map `img/` in twee formaten (`.avif` en `.webp`) en twee b
 1. Snijd de foto bij in de verhouding uit de tabel, minimaal 1200 pixels breed.
 2. Maak er een `.webp`- en een `.avif`-bestand van, bijvoorbeeld met squoosh.app (gratis, in de browser).
 3. Sla ze op met precies dezelfde naam als de oude bestanden, bijvoorbeeld `img/stokbrood-800.webp` en `img/stokbrood-800.avif`. Doe dat ook voor de kleinere versie (bijvoorbeeld `stokbrood-480`).
-4. Zet de wijziging op GitHub. Vercel zet de site automatisch opnieuw online.
+4. Zet de wijziging op GitHub. Cloudflare zet de site automatisch opnieuw online.
